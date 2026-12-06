@@ -1,4 +1,30 @@
-# Countersign
+# Stablecoin Treasury Intelligence (#51)
+
+Countersign helps treasury and risk teams check whether USDC liquidity can cover redemptions. The demo combines Circle's reported reserves with a model portfolio and two independent paid USDC/USD quotes from Kraken and Coinbase. It runs on Ethereum Sepolia and Solana Devnet.
+
+[Working demo](https://countersign.ink/confidential.html#treasury) · [Walkthrough video](https://countersign.ink/media/treasury-51.mp4) · [Setup and reproduction](examples/stablecoin-treasury.md)
+
+The model covers a $1 million redemption at the observed price on both networks. A further 5% USDC price drop or a pause in protocol withdrawals leaves a shortfall. Each recorded run spent 0.02 test USDC on two quotes. The portfolio and stress conditions in the demo are modeled.
+
+| Network | Signed result | Payment evidence |
+|---|---|---|
+| Ethereum Sepolia | [Report](examples/treasury-2026-12-03-9ad477ce.json) · [Verification](https://countersign.ink/api/memos/treasury-2026-12-03-9ad477ce/verify) | [Epoch 109 settlement](https://eth-sepolia.blockscout.com/tx/0x75fffbccd2cdb183e982c2598cd4dbb43c336d380d5493e5bb23b246a49e4df5) · [Delivery proofs](examples/treasury-transactions.json) |
+| Solana Devnet | [Report](examples/treasury-2026-12-03-a85576d4.json) · [Verification](https://countersign.ink/api/memos/treasury-2026-12-03-a85576d4/verify) | [Kraken payment](https://explorer.solana.com/tx/2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd?cluster=devnet) · [Coinbase payment](https://explorer.solana.com/tx/y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA?cluster=devnet) |
+
+## Run this use case locally
+
+Use Node.js 24. From the repository root, run:
+
+```bash
+npm ci
+npm run treasury -- example
+```
+
+The example runs locally with illustrative prices. The reproduction guide covers free quotes and paid testnet runs.
+
+## Shared Countersign code and setup
+
+This use case shares the engine, tests and evidence format with [Countersign](https://github.com/ANThonyRix/Countersign/tree/d0c9c2b13a1898d1a7c353496b8ae0c4f792e5dd). This repository includes the source, fixtures, demo media and verification tools. The common setup guide follows.
 
 Counterparty due diligence bought per answer from Telegraph miners and signed.
 
